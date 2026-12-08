@@ -34,4 +34,11 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
+  // Meta Pixel: evento "Lead" ao clicar em qualquer botão do grupo do WhatsApp
+  document.querySelectorAll('a[href*="chat.whatsapp.com"]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      if (typeof window.fbq === 'function') window.fbq('track', 'Lead');
+    });
+  });
+
 });
